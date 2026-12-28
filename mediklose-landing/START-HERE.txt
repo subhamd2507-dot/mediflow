@@ -1,0 +1,56 @@
+MEDIKLOSE    /    Landing page for your Next.js project
+
+This kit brings the 12-section design into your existing project. No new npm packages or Supabase keys are needed. It assumes your existing project already runs with npm run dev and has /login and app/page.tsx or src/app/page.tsx. All three login links and the example profile's booking link go to /login. Your existing login page decides where users go after signing in.
+
+1    Open the project
+
+Right-click the downloaded ZIP and choose Extract All. Open the extracted location. Copy the mediklose-landing folder that contains setup.mjs. Paste that whole folder into your project beside package.json. Keep the folder there for undo.
+
+In VS Code, open the project folder. You should see package.json, app (or src), and mediklose-landing at the same level. Select Terminal > New Terminal. On Windows you can select Command Prompt from the menu beside the + sign. If a development server is running, stop it with Ctrl+C before changing files.
+
+2    Try it without replacing your first page
+
+In the terminal, enter each command on a separate line.
+
+node mediklose-landing/setup.mjs preview
+npm run dev
+
+Use the Local address printed by Next.js. Add /mediklose-preview to the end. The usual address is http://localhost:3000/mediklose-preview
+
+Check the following.
+- Your current page still opens at /.
+- The animation and the navigation fit on your screen.
+- The Doctors row, guides, sample token and visit dates respond.
+- Log in opens your existing /login page. Try this while signed out.
+- No second navbar appears over the landing page.
+
+If /mediklose-preview redirects to login immediately, check the project's middleware or proxy before proceeding. Keep your private dashboard routes protected. If you see a red error or the wrong page, stop here and share the error message without passwords, keys or personal information. Do not activate the page until the preview works.
+
+3    Optional    Make this your first page
+
+Save your work. A separate project backup or Git commit is a good idea. This step replaces what loads at /, including any special redirect logic your old page contained. If you rely on such a redirect, keep preview mode until you decide how to retain it.
+
+Press Ctrl+C to stop the server. Run these two commands one at a time.
+
+node mediklose-landing/setup.mjs use
+npm run dev
+
+Open the Local address without /mediklose-preview. The old preview address is now removed. Verify login, returning from login to /, the existing dashboards and the mobile menu. If you normally deploy via Git, review the changes and run npm run build before deploying through your usual process. This kit does not publish or push anything.
+
+4    Restore the original page or remove the test
+
+Press Ctrl+C. From the same project folder run these one at a time.
+
+node mediklose-landing/setup.mjs undo
+npm run dev
+
+This works after either preview or use. Keep the setup folder, the backup and the installation receipt until you finish testing. If you edited the generated route, undo will stop to protect your changes. Save a separate copy of any edits before restoring manually.
+
+Technical notes
+
+- Preview adds app/mediklose-preview/route.ts and app/.mediklose-landing-installed. Visual assets go into public/mediklose-landing. In a src/app project, the app files go under src/app while public stays at the project root.
+- Use moves app/page.tsx to app/page.tsx.mediklose-backup and creates app/route.ts. Only one should own /. The generated route returns a standalone HTML document with its own styles and navigation. It does not inherit the shared Next.js layout, React providers, metadata or any protection implemented only inside that layout. All landing page data is fictional. Keep sensitive information out of these files.
+- Your login page, navbar, dashboard, Next.js config, other routes and database are left alone. The sample doctors, times, queue and records are demonstrations. Login links do not pass a selected sample appointment to the real booking system.
+- This route uses ordinary browser navigation. Test Home links from your login page. If a Next.js Link or router.push to / fails, a plain HTML anchor such as <a href="/">Home</a> is appropriate for this standalone document. The existing fragments /#features, /#how-it-works and /#for-users are supported.
+- The kit assumes a normal Next.js server at the domain root. If your setup uses a basePath, a static export, locale prefixes, route groups or custom middleware, test those separately. The installer intentionally stops if it detects a conflicting target, a missing login route or an unsupported folder structure.
+- The installer only performs local file operations. There is no iframe, external preview dependency, password collection or database connection. It uses the project's existing Node.js. You can open setup.mjs in VS Code to see what it does.
