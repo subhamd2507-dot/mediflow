@@ -7,7 +7,6 @@ const html = `<!doctype html>
   <meta name="theme-color" content="#ffffff">
   <title>Mediklose — OPD appointments and queue tracking</title>
   <meta name="description" content="Explore OPD booking, see how a hospital queue works and log in to manage your visits with Mediklose.">
-  <meta name="robots" content="noindex">
   <link rel="preload" href="/mediklose-landing/assets/400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="icon" href="/mediklose-landing/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/mediklose-landing/style.css">
